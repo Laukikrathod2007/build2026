@@ -268,7 +268,24 @@
   v.autoplay = true;
   v.playsInline = true;
   v.muted = true;
-  v.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:99999;background:#000;cursor:pointer';
+    /* Fill the viewport: cover scales to fill, clips edges.
+     Slight zoom hides the Gemini diamond in the bottom-right corner. */
+  v.style.cssText = [
+    'position:fixed',
+    'inset:0',
+    'width:100vw',
+    'height:100vh',
+    'min-width:100%',
+    'min-height:100%',
+    'object-fit:cover',
+    'object-position:center center',
+    'transform:scale(1.06)',
+    'transform-origin:center center',
+    'z-index:99999',
+    'background:#000',
+    'cursor:pointer',
+    'display:block',
+  ].join(';');
 
   var src = document.createElement('source');
   src.src = '/videos/intro/intro.mp4';
