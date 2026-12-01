@@ -261,29 +261,34 @@
 <!-- PayKavach Page Load Splash Animation -->
 <script>
 (function () {
+  var wrap = document.createElement('div');
+  wrap.id = 'pk-intro-wrap';
+  wrap.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000;overflow:hidden;cursor:pointer';
+
   var v = document.createElement('video');
   v.id = 'pk-intro-video';
-  v.setAttribute('playsinline', '');
-  v.setAttribute('muted', '');
+  v.setAttribute('playsinline','');
+  v.setAttribute('muted','');
   v.autoplay = true;
   v.playsInline = true;
   v.muted = true;
-    /* Fill the viewport: cover scales to fill, clips edges.
-     Slight zoom hides the Gemini diamond in the bottom-right corner. */
+  /* 
+     864x496 source → 1.74:1 aspect ratio.
+     We want it to fill the viewport and clip edges (like background-size:cover).
+     Use absolute positioning: set both width and height to 100% 
+     but let the browser pick the larger dimension.
+  */
   v.style.cssText = [
-    'position:fixed',
-    'inset:0',
-    'width:100vw',
-    'height:100vh',
+    'position:absolute',
+    'top:50%',
+    'left:50%',
     'min-width:100%',
     'min-height:100%',
-    'object-fit:cover',
-    'object-position:center center',
-    'transform:scale(1.06)',
+    'width:auto',
+    'height:auto',
+    'transform:translate(-50%,-50%) scale(1.08)',
     'transform-origin:center center',
-    'z-index:99999',
-    'background:#000',
-    'cursor:pointer',
+    'object-fit:fill',
     'display:block',
   ].join(';');
 
@@ -293,25 +298,22 @@
   v.appendChild(src);
 
   function dismiss() {
-    v.style.transition = 'opacity 0.5s ease';
-    v.style.opacity = '0';
-    setTimeout(function () { if (v.parentNode) v.parentNode.removeChild(v); }, 520);
+    wrap.style.transition = 'opacity 0.5s ease';
+    wrap.style.opacity = '0';
+    setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 520);
   }
 
   v.addEventListener('ended', dismiss);
-  v.addEventListener('click', dismiss);
+  wrap.addEventListener('click', dismiss);
   v.addEventListener('error', dismiss);
-
-  // Fallback: if video can't autoplay, skip after 300ms
   v.addEventListener('canplay', function () {
     var p = v.play();
-    if (p && p.catch) {
-      p.catch(function () { dismiss(); });
-    }
+    if (p && p.catch) p.catch(function () { dismiss(); });
   }, { once: true });
 
+  wrap.appendChild(v);
   document.addEventListener('DOMContentLoaded', function () {
-    document.body.appendChild(v);
+    document.body.appendChild(wrap);
   });
 })();
 </script>
