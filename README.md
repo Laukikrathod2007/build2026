@@ -31,7 +31,7 @@ A policy-gated, multi-agent fraud interception system that sits between a UPI pa
 <br/>
 
 <p>
-<a href="#what-is-paykavach"><strong>What is PayKavach?</strong></a> ·
+<a href="#what-is-paykavach"><strong>What is PayKavach??</strong></a> ·
 <a href="#why-it-exists"><strong>Why It Exists</strong></a> ·
 <a href="#the-five-layer-architecture"><strong>Architecture</strong></a> ·
 <a href="#the-tiered-pipeline"><strong>ML + Agent Pipeline</strong></a> ·
